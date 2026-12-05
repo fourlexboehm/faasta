@@ -72,6 +72,10 @@ use clap::{Args, Parser, Subcommand};
 /// Main entry point
 #[compio::main]
 async fn main() {
+    rustls::crypto::aws_lc_rs::default_provider()
+        .install_default()
+        .expect("Failed to install rustls crypto provider");
+
     let Faasta::Faasta(cli) = Faasta::parse();
 
     match cli.command {

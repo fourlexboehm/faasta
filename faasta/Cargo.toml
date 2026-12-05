@@ -6,7 +6,7 @@ license = "MIT"
 description = "Faasta SDK for WASI HTTP functions"
 
 [dependencies]
-anyhow = "1.0.104"
+anyhow.workspace = true
 faasta-macros = { version = "0.2.0", path = "../macros" }
 omnia-wasi-sql = { git = "https://github.com/augentic/omnia", rev = "9c56ba523b0e22ad7d835ca80e050603a4aeaecf" }
 serde = { version = "1.0.229", features = ["derive"] }

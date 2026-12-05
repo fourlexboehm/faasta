@@ -102,7 +102,10 @@ impl GitHubAuth {
         if let Some(user_data) = self.user_projects.get(username) {
             // Check if they're already at the limit
             if user_data.projects.len() >= MAX_PROJECTS_PER_USER
-                && !user_data.projects.contains(&project_name.to_string())
+                && !user_data
+                    .projects
+                    .iter()
+                    .any(|project| project == project_name)
             {
                 return false;
             }
@@ -123,7 +126,11 @@ impl GitHubAuth {
         };
 
         // Add or update the project
-        if !user_data.projects.contains(&project_name.to_string()) {
+        if !user_data
+            .projects
+            .iter()
+            .any(|project| project == project_name)
+        {
             user_data.projects.push(project_name.to_string());
         }
 
